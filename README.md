@@ -56,6 +56,12 @@ camera at(0, 2.5, 14) focus=14
 - 물리 다이얼(realistic/cinematic/cartoon)로 불가능의 정도를 조절한다.
   무도회는 보통 cinematic이 기준이다.
 
+## 추적·컴파일·검수 경계 (2026-12-18 보강)
+
+- 대형 전환의 생성 후 검수는 framecheck 슬롯 점유 프록시까지다. 인물 동일성·동기화 체감은 사람 눈 구간이며, 자동 재생성 루프가 아니다.
+- 공통: `trace/1` ID(`beat:>shot:>dsl:>frame:>check:`)로 단계 연결, `line`은 힌트일 뿐이다. 재현 메타데이터에는 모델·시드와 함께 스킬 팩 커밋 해시(`skill_packs: repo@<40자리 hex>`)를 기록하고 canvaslint가 검사한다.
+- 선언→프롬프트 번역은 choreo `prompt_compile` 층이 맡고, 번역 손실은 `unsupported`로 기록한다. 생성 후 검수는 framecheck 프록시(팔레트·OCR·해상도·색상 마스크 접촉/관통/대형 점유)까지이며, 못 재는 구간은 `human_review`로 표시해 사람 눈이 메운다. 검출→재생성은 자동 루프가 아니라 결정 단계다.
+
 ## License
 
 PolyForm Noncommercial License 1.0.0. Noncommercial use only.
