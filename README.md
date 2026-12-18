@@ -22,6 +22,7 @@
 | 스페인 | [jota](jota/SKILL.md) | 커플+집단 | 점프·발차기 스텝, 커플 대면 |
 | 스페인 | [sevillanas](sevillanas/SKILL.md) | 커플 대형 | 4절(copla) 구조, 커플 교환 |
 | 스트리트 | [breakdance](breakdance/SKILL.md) | 솔로·사이퍼 | toprock→downrock→power move→freeze, 접촉점 전환 |
+| K-pop | [kpop-formation](kpop-formation/SKILL.md) | 5~7인 V자·일렬·원형 | 대형 전환, 센터 교체, 박자 동기화 |
 
 ## Choreo 연동
 
