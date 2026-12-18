@@ -55,3 +55,9 @@ camera at(0, 2.5, 14) focus=14
 - 지역·시대에 따라 변형이 많다. 수치는 연출용 가정이며 전통의 정본이 아니다.
 - 물리 다이얼(realistic/cinematic/cartoon)로 불가능의 정도를 조절한다.
   무도회는 보통 cinematic이 기준이다.
+
+## License
+
+PolyForm Noncommercial License 1.0.0. Noncommercial use only.
+Commercial use is permitted only with prior written permission from the copyright holder.
+상업 이용은 저작권자 서면 허가 시에만 가능하다. See [LICENSE](LICENSE).
