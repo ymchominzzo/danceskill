@@ -59,5 +59,5 @@ camera at(0, 2.5, 14) focus=14
 ## License
 
 PolyForm Noncommercial License 1.0.0. Noncommercial use only.
-Commercial use is permitted only with prior written permission from the copyright holder.
-상업 이용은 저작권자 서면 허가 시에만 가능하다. See [LICENSE](LICENSE).
+Commercial use is permitted only with a K-Prompt purchase receipt and prior written permission from the copyright holder.
+상업 이용은 k-prompt 구매 영수증이 있고 저작권자 서면 허가를 받은 경우에만 가능하다. See [LICENSE](LICENSE).
