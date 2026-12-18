@@ -77,12 +77,35 @@ lens wide24
 camera at(0, 2, 12) focus=12
 ```
 
-목표 문법(현재 `unsupported`):
+대형 문법(2026-12-18 Choreo 엔진 구현됨, `test_formation.py` 검증):
 
 ```
+tempo bpm=120
 formation v_shape(members=5, spacing=1.2, depth=1.0)
 over(bars=2) formation | transition(to=line, paths=curve)
-center_swap(from=D1, to=D3, beats=4)
+center_swap(from=D1, to=D3, beats=4, paths=curve)
+```
+
+- 종류: `v_shape`/`line`/`circle`/`two_rows`. 자리는 actor 선언
+  순서대로 배정(슬롯 i → i번째 actor). 대형 평면 x-z, 작은 z가 앞.
+  `circle`은 spacing이 이웃 현 길이, depth 미사용. `two_rows`는
+  앞열 후 뒷열(z=depth) 반 칸 지그재그.
+- `members`가 actor 수와 다르면 check 오류 + formation lint 실패.
+- 시간 가정: 기본 bpm 120, 4박/마디 → 1마디 2초. `tempo bpm=N`이나
+  `over(..., bpm=N)`으로 변경.
+- 교차 판정: 경로 교차 쌍 보고 + 동기 최소 거리 ≥ 0.5m(몸통 지름
+  가정). `paths=straight` 정면 교차는 실패, `paths=curve`는 깊이
+  레인 오프셋(간격 0.6m 가정, 2인 교체 ±0.4m)으로 분리하되
+  최소 거리를 못 지키면 실패로 보고한다.
+- 간격 lint: 배치·도착 최소 간격 ≥ `min_spacing`(기본 0.8m 가정).
+  전환 최대 속도 2.0m/s 가정 초과 시 timing lint. 도착 오차 보고.
+- 실측 예: V자 5인 (0,0)/(±1.2,1)/(±2.4,2), V→line 2마디=4초
+  직선 최소 거리 0.25m 실패/곡선 0.603m 통과, center_swap 4박=2초
+  직선 0m 실패/곡선 0.535m 통과.
+
+아직 `unsupported`(포인트 어휘, 범위 밖):
+
+```
 all | hook_wave(bars=2, sync=tight)
 line | shoulder_hold | wave(dir=left_to_right, beats=8)
 ```
